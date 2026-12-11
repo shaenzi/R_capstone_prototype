@@ -96,8 +96,8 @@ city_infoUI <- function(id){
       "and a pseudocolored map."
     )),
 
-    plotOutput(ns("map")) |> 
-      shinycssloaders::withSpinner(),
+    # plotOutput(ns("map")) |>
+    #   shinycssloaders::withSpinner(),
 
     bslib::layout_column_wrap(
       width = "200px", height = 680,
@@ -124,9 +124,10 @@ city_info_server <- function(id, cantons, cities, bs_colors){
       send_message <- make_send_message(session)
 
       # your code here
-      output$map <- renderPlot({
-        plot_cities(cantons, cities, bs_colors)
-      })
+      # currently map does not work??
+      # output$map <- renderPlot({
+      #   plot_cities(cantons, cities, bs_colors)
+      # })
     }
   )
 }
